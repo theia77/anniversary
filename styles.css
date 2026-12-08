@@ -262,8 +262,8 @@ h2 { font-size: 1.8rem; color: var(--rose); margin: 1.2em 0 0.7em; }
 .overlay.fade { opacity: 0; }
 
 .welcome {
-  background: linear-gradient(135deg, #ffafbd, #ffc3a0);
-  color: #fff;
+  background: #fdf8ef url('assets/floral-bg.webp') repeat center / 1200px auto;
+  color: var(--wine);
   text-align: center;
   overflow-y: auto;
   justify-content: safe center;
@@ -277,12 +277,20 @@ h2 { font-size: 1.8rem; color: var(--rose); margin: 1.2em 0 0.7em; }
   width: min(520px, 100%);
 }
 .welcome h1 {
-  color: #fff;
+  color: var(--rose);
   font-size: 2.6rem;
   margin: 0.45em 0 0;
-  text-shadow: 0 3px 0 rgba(179, 38, 63, 0.25);
+  text-shadow: 0 0 6px #fdf8ef, 0 0 12px #fdf8ef, 0 2px 0 #fff;
 }
-.welcome p { font-size: 1.2rem; margin: 0.1em 0 1em; }
+.welcome p {
+  display: inline-block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0.3em 0 1em;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+}
 
 .welcome-letters {
   width: min(440px, 92%);
@@ -325,7 +333,7 @@ h2 { font-size: 1.8rem; color: var(--rose); margin: 1.2em 0 0.7em; }
 
 
 /* Anniversary pop-up */
-.anniv { background: rgba(255, 175, 189, 0.55); backdrop-filter: blur(8px); }
+.anniv { background: #fdf8ef url('assets/floral-bg.webp') repeat center / 1200px auto; overflow-y: auto; }
 .anniv-card {
   position: relative;
   width: min(460px, 100%);
