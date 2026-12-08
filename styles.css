@@ -61,6 +61,25 @@ body {
   transition: transform 0.3s;
 }
 .polaroid:hover { transform: rotate(0deg) scale(1.02); }
+.polaroid-wrap { position: relative; display: inline-block; width: min(400px, 88%); }
+.polaroid-wrap .polaroid { width: 100%; }
+.photo-sticker {
+  position: absolute;
+  width: 38%;
+  right: -16%;
+  top: -7%;
+  border: 6px solid #fff;
+  border-radius: 22px;
+  transform: rotate(9deg);
+  box-shadow: 0 10px 22px rgba(80, 20, 30, 0.25);
+  animation: bob 5s ease-in-out infinite;
+  --r: 9deg;
+}
+.cool-cats {
+  width: min(280px, 70%);
+  filter: drop-shadow(0 10px 16px rgba(80, 20, 30, 0.2));
+  animation: wiggle 3s ease-in-out infinite;
+}
 .caption { font: 1.5rem 'Gaegu', cursive; color: var(--wine); margin: 0.6em 0 0; }
 
 /* Gifts */
@@ -391,6 +410,7 @@ h2 { font-size: 1.8rem; color: var(--rose); margin: 1.2em 0 0.7em; }
   .page { padding: 80px 12px 130px; gap: 44px; }
   .gift-btn { font-size: 1.3rem; padding-right: 18px; }
   .gift-btn img { width: 72px; }
+  .photo-sticker { width: 34%; right: -8%; top: -9%; border-width: 4px; }
   .mini-player { left: 10px; right: 10px; bottom: 10px; width: auto; }
   .container { padding: 40px 14px 28px; }
   h1 { font-size: 2.3rem; }
@@ -411,6 +431,6 @@ h2 { font-size: 1.8rem; color: var(--rose); margin: 1.2em 0 0.7em; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .sticker, .gift-btn img, .scroll-hint span, .play-nudge, .welcome-deco, .welcome-letters, .anniv-balloons, .music-toggle.playing { animation: none; }
+  .sticker, .photo-sticker, .cool-cats, .gift-btn img, .scroll-hint span, .play-nudge, .welcome-deco, .welcome-letters, .anniv-balloons, .music-toggle.playing { animation: none; }
   .heart { display: none; }
 }
