@@ -7,16 +7,17 @@ A little site for Sumo & Archi, counting from 9 December 2024.
 - **Anniversary pop-up**: on 9 December (in the visitor's own time zone), every time the site is opened it shows a pop-up and plays *Blue* by yung kai instead of the usual welcome screen.
 - Stickers live in `assets/`.
 
-## Music files (add these yourself)
+## Opening flow
 
-Put these two MP3s next to `index.html`:
+Every day the site opens on a start screen. **Start** plays *Blue* by yung kai, then shows the main page. On 9 December the anniversary pop-up is the start screen instead.
 
-| File | Plays |
-|---|---|
-| `until-i-found-you.mp3` | normal days, after pressing **Start** |
-| `blue.mp3` | on 9 December, with the pop-up |
+## Music
 
-Browsers block sound until the page is tapped, so if *Blue* doesn't start by itself, pressing **Open your surprise** starts it.
+*Blue* plays from Spotify ([track](https://open.spotify.com/track/3be9ACTxtcL6Zm4vJRUiPG)). Spotify plays the full song only in a browser logged in to Spotify; otherwise it plays a 30-second preview. For the full song for everyone, add your own `blue.mp3` next to `index.html`: the site uses it instead of Spotify when it's there.
+
+## GIF
+
+Save your GIF as `assets/cute.gif`. It shows on the start screen and next to the player. Until it's there, the cat sticker shows on the start screen.
 
 ## Preview the pop-up any day
 

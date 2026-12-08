@@ -18,12 +18,13 @@
     <img class="sticker s-cat" src="assets/cat-bouquet.png" alt="">
   </div>
 
-  <!-- Welcome screen (every day except 9 December) -->
+  <!-- Start screen (every day except 9 December) -->
   <div id="welcome" class="overlay welcome">
-    <img class="welcome-cat" src="assets/cat-bouquet.png" alt="A little cat holding a big pink bouquet">
+    <!-- Put your GIF at assets/cute.gif; the cat sticker shows until it's there -->
+    <img class="welcome-gif" src="assets/cute.gif" alt="" onerror="this.onerror=null;this.src='assets/cat-bouquet.png'">
     <h1>Sumo &amp; Archi ❤️</h1>
-    <p>Until I Found You 🎶</p>
-    <button id="startBtn" class="btn">Start</button>
+    <p>🎵 Blue · yung kai</p>
+    <button id="startBtn" class="btn">Start ▶</button>
   </div>
 
   <!-- Anniversary pop-up (only on 9 December) -->
@@ -42,8 +43,8 @@
     </div>
   </div>
 
-  <audio id="bgMusic" src="until-i-found-you.mp3" preload="auto" loop></audio>
-  <audio id="annivMusic" src="blue.mp3" preload="auto" loop></audio>
+  <!-- Optional: a local blue.mp3 plays the full song for everyone; otherwise the Spotify player below is used -->
+  <audio id="blueMp3" src="blue.mp3" preload="auto" loop></audio>
 
   <!-- Main card -->
   <main class="container">
@@ -69,9 +70,15 @@
 
     <p id="message" class="message">Forever with you ❤️</p>
 
+    <div class="player">
+      <img class="player-gif" src="assets/cute.gif" alt="" onerror="this.remove()">
+      <div id="spotify"></div>
+    </div>
+
     <button id="musicToggle" class="music-toggle" type="button" aria-label="Pause music" hidden>🎵</button>
   </main>
 
   <script src="script.js"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async onerror="spotifyFallback()"></script>
 </body>
 </html>

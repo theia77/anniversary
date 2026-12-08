@@ -68,29 +68,51 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// ---------- Music ----------
-const bgMusic = $('bgMusic');
-const annivMusic = $('annivMusic');
+// ---------- Music: Blue by yung kai ----------
+// If blue.mp3 sits next to index.html it plays the full song for everyone.
+// Otherwise the Spotify player plays it (full song when logged in to Spotify
+// in that browser, a 30-second preview when not).
+const SPOTIFY_TRACK = 'spotify:track:3be9ACTxtcL6Zm4vJRUiPG';
+const blueMp3 = $('blueMp3');
 const musicToggle = $('musicToggle');
-let currentTrack = null;
+let spotify = null;          // Spotify embed controller, once loaded
+let wantSpotifyPlay = false; // Start was pressed before Spotify finished loading
 
-function playTrack(track) {
-  currentTrack = track;
-  musicToggle.hidden = false;
-  return track.play()
+window.onSpotifyIframeApiReady = (IFrameAPI) => {
+  IFrameAPI.createController($('spotify'), { uri: SPOTIFY_TRACK, width: '100%', height: 80 }, (controller) => {
+    spotify = controller;
+    if (wantSpotifyPlay) controller.play();
+  });
+};
+
+// If Spotify's script can't load, still show a normal Spotify player to tap.
+window.spotifyFallback = () => {
+  if (spotify) return;
+  const id = SPOTIFY_TRACK.split(':').pop();
+  $('spotify').outerHTML = `<iframe src="https://open.spotify.com/embed/track/${id}" height="80" frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media" loading="lazy" title="Blue by yung kai on Spotify"></iframe>`;
+};
+
+function playSpotify() {
+  if (spotify) spotify.play(); else wantSpotifyPlay = true;
+}
+
+function startMusic() {
+  blueMp3.play()
     .then(() => {
+      musicToggle.hidden = false;
       musicToggle.classList.add('playing');
-      musicToggle.setAttribute('aria-label', 'Pause music');
     })
-    .catch(() => { /* browser blocked autoplay or file missing */ });
+    .catch(playSpotify); // no blue.mp3 (or it couldn't play): use Spotify
 }
 
 musicToggle.addEventListener('click', () => {
-  if (!currentTrack) return;
-  if (currentTrack.paused) {
-    playTrack(currentTrack);
+  if (blueMp3.paused) {
+    blueMp3.play();
+    musicToggle.classList.add('playing');
+    musicToggle.setAttribute('aria-label', 'Pause music');
   } else {
-    currentTrack.pause();
+    blueMp3.pause();
     musicToggle.classList.remove('playing');
     musicToggle.setAttribute('aria-label', 'Play music');
   }
@@ -102,29 +124,25 @@ function closeOverlay(el) {
 }
 
 // ---------- Opening screen ----------
+// Every day: a start screen, Start plays Blue, then the main page.
+// On 9 December the start screen is the anniversary pop-up instead.
 const welcome = $('welcome');
 const anniv = $('anniv');
 
 if (isAnniversaryToday()) {
-  // Only on 9 December: the anniversary pop-up replaces the normal welcome screen.
   welcome.hidden = true;
   anniv.hidden = false;
   $('annivYears').textContent = ordinal(yearsTogether() || 1);
   heartBurst(40);
-
-  // Try to start "Blue" right away; most browsers need a tap first,
-  // so the button below starts it if autoplay is blocked.
-  playTrack(annivMusic);
-
   $('annivBtn').addEventListener('click', () => {
-    if (annivMusic.paused) playTrack(annivMusic);
+    startMusic();
     heartBurst(30);
     closeOverlay(anniv);
   });
 } else {
   $('startBtn').addEventListener('click', () => {
+    startMusic();
     closeOverlay(welcome);
-    playTrack(bgMusic);
   });
 }
 

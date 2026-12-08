@@ -154,7 +154,26 @@ h2 { font-size: 1.8rem; color: var(--rose); margin: 1.2em 0 0.7em; }
 .welcome { background: linear-gradient(135deg, #ffafbd, #ffc3a0); color: #fff; text-align: center; }
 .welcome h1 { color: #fff; font-size: 3.4rem; text-shadow: 0 3px 0 rgba(179, 38, 63, 0.25); }
 .welcome p { font-size: 1.4rem; margin: 0 0 1.4em; }
-.welcome-cat { width: min(220px, 50vw); margin-bottom: 8px; animation: bob 5s ease-in-out infinite; --r: 0deg; }
+.welcome-gif {
+  width: min(240px, 60vw);
+  max-height: 40vh;
+  object-fit: contain;
+  margin-bottom: 8px;
+  border-radius: 20px;
+  animation: bob 5s ease-in-out infinite;
+  --r: 0deg;
+}
+
+/* Spotify player on the main card */
+.player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 1.6em auto 0;
+  max-width: 520px;
+}
+.player-gif { width: 80px; height: 80px; object-fit: cover; border-radius: 14px; flex: none; }
+.player > div, .player iframe { flex: 1; min-width: 0; border-radius: 12px; }
 
 /* Anniversary pop-up */
 .anniv { background: rgba(255, 175, 189, 0.55); backdrop-filter: blur(8px); }
@@ -227,6 +246,6 @@ h2 { font-size: 1.8rem; color: var(--rose); margin: 1.2em 0 0.7em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sticker, .welcome-cat, .anniv-balloons, .music-toggle.playing { animation: none; }
+  .sticker, .welcome-gif, .anniv-balloons, .music-toggle.playing { animation: none; }
   .heart { display: none; }
 }
