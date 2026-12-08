@@ -9,7 +9,15 @@ A little site for Sumo & Archi, counting from 9 December 2024.
 
 ## Opening flow
 
-Every day the site opens on a start screen. **Start** plays *Blue* by yung kai, then shows the main page. On 9 December the anniversary pop-up is the start screen instead.
+Every day the site opens on a start screen. **Start** plays *Blue* by yung kai straight away and shows the main page. On 9 December the anniversary pop-up is the start screen instead.
+
+## Main page (scroll down)
+
+1. The countdown card.
+2. **Us 📸**: our selfie in the polaroid frame.
+3. **Gifts**: the bear button says "Click here for a gift". Each click shows the next gift: a kiss, a hug, movie night, your favourite dish, chocolate & chips, and a secret special gift. Then it starts again.
+
+A small music player stays pinned to the bottom of the screen.
 
 ## Music
 
