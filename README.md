@@ -9,7 +9,7 @@ A little site for Sumo & Archi, counting from 9 December 2024.
 
 ## Opening flow
 
-Every day the site opens on a start screen. **Start** plays *Blue* by yung kai straight away and shows the main page. On 9 December the anniversary pop-up is the start screen instead.
+Every day the site opens on a start screen. **Start** plays *Blue* by yung kai straight away and shows the main page. On 9 December it opens with the anniversary pop-up first; **Open your surprise** starts the song and reveals the start screen, and **Continue** goes to the main page.
 
 ## Main page (scroll down)
 
