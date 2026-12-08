@@ -4,33 +4,81 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Countdown to Forever</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Welcome Screen -->
-  <div id="welcome" class="welcome">
-    <h1>Sumo & Archi ❤️</h1>
-    <p>Until I Found You 🎶</p>
-    <button id="startBtn">Start</button>
-    <audio id="bgMusic" src="until-i-found-you.mp3" preload="auto"></audio>
+  <!-- Background sticker decorations -->
+  <div class="stickers" aria-hidden="true">
+    <img class="sticker s-tulips" src="assets/tulips.png" alt="">
+    <img class="sticker s-balloons" src="assets/heart-balloons.png" alt="">
+    <img class="sticker s-cat" src="assets/cat-bouquet.png" alt="">
   </div>
 
-  <!-- Countdown Container -->
-  <div class="container">
-    <h1>Our Love Story</h1>
-    <h2>Time Since We Met</h2>
+  <!-- Start screen (every day except 9 December) -->
+  <div id="welcome" class="overlay welcome">
+    <!-- Put your GIF at assets/cute.gif; the cat sticker shows until it's there -->
+    <img class="welcome-gif" src="assets/cute.gif" alt="" onerror="this.onerror=null;this.src='assets/cat-bouquet.png'">
+    <h1>Sumo &amp; Archi ❤️</h1>
+    <p>🎵 Blue · yung kai</p>
+    <button id="startBtn" class="btn">Start ▶</button>
+  </div>
 
-    <div id="countdown" class="countdown">
+  <!-- Anniversary pop-up (only on 9 December) -->
+  <div id="anniv" class="overlay anniv" hidden>
+    <div class="anniv-card" role="dialog" aria-modal="true" aria-labelledby="annivTitle">
+      <img class="anniv-balloons" src="assets/heart-balloons.png" alt="">
+      <img class="anniv-tulips" src="assets/tulips.png" alt="">
+      <p class="anniv-kicker">9 December</p>
+      <h1 id="annivTitle">Happy <span id="annivYears">1st</span> Anniversary!</h1>
+      <p class="anniv-msg">
+        Sumo &amp; Archi, another whole year of us 💞<br>
+        Press play and let this one be ours today.
+      </p>
+      <p class="anniv-song">🎵 Now playing: <b>Blue</b> by yung kai</p>
+      <button id="annivBtn" class="btn">Open your surprise 💌</button>
+    </div>
+  </div>
+
+  <!-- Optional: a local blue.mp3 plays the full song for everyone; otherwise the Spotify player below is used -->
+  <audio id="blueMp3" src="blue.mp3" preload="auto" loop></audio>
+
+  <!-- Main card -->
+  <main class="container">
+    <img class="corner corner-cat" src="assets/cat-bouquet.png" alt="">
+    <h1>Our Love Story</h1>
+    <p class="since">Together since <b>9 December 2024</b> · <span id="yearsTogether"></span></p>
+
+    <h2>Time Since We Met</h2>
+    <div class="countdown">
       <div><span id="days">0</span><span>Days</span></div>
       <div><span id="hours">0</span><span>Hours</span></div>
       <div><span id="minutes">0</span><span>Minutes</span></div>
       <div><span id="seconds">0</span><span>Seconds</span></div>
     </div>
 
+    <h2 id="nextTitle">Next Anniversary In</h2>
+    <div class="countdown next">
+      <div><span id="nDays">0</span><span>Days</span></div>
+      <div><span id="nHours">0</span><span>Hours</span></div>
+      <div><span id="nMinutes">0</span><span>Minutes</span></div>
+      <div><span id="nSeconds">0</span><span>Seconds</span></div>
+    </div>
+
     <p id="message" class="message">Forever with you ❤️</p>
-  </div>
+
+    <div class="player">
+      <img class="player-gif" src="assets/cute.gif" alt="" onerror="this.remove()">
+      <div id="spotify"></div>
+    </div>
+
+    <button id="musicToggle" class="music-toggle" type="button" aria-label="Pause music" hidden>🎵</button>
+  </main>
 
   <script src="script.js"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async onerror="spotifyFallback()"></script>
 </body>
 </html>
