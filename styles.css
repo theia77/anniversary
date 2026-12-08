@@ -281,7 +281,7 @@ h2 { font-size: 1.8rem; color: var(--rose); margin: 1.2em 0 0.7em; }
 .overlay.fade { opacity: 0; }
 
 .welcome {
-  background: #f6efe6 url('assets/hearts-bg.webp?v=202612081627') no-repeat center / cover;
+  background: #fcfaf5 url('assets/hearts-pattern.webp?v=202612081635') repeat center top / 736px auto;
   color: var(--wine);
   text-align: center;
   overflow-y: auto;
@@ -299,7 +299,7 @@ h2 { font-size: 1.8rem; color: var(--rose); margin: 1.2em 0 0.7em; }
   color: var(--rose);
   font-size: 2.6rem;
   margin: 0.45em 0 0;
-  text-shadow: 0 0 6px #f6efe6, 0 0 12px #f6efe6, 0 2px 0 #fff;
+  text-shadow: 0 0 6px #fcfaf5, 0 0 12px #fcfaf5, 0 2px 0 #fff;
 }
 .welcome p {
   display: inline-block;
@@ -352,11 +352,7 @@ h2 { font-size: 1.8rem; color: var(--rose); margin: 1.2em 0 0.7em; }
 
 
 /* Anniversary pop-up */
-.anniv { background: #f6efe6 url('assets/hearts-bg.webp?v=202612081627') no-repeat center / cover; overflow-y: auto; }
-/* Tall screens (phones): the original portrait hearts paper fits best */
-@media (max-aspect-ratio: 3/4) {
-  .welcome, .anniv { background-image: url('assets/hearts-bg-tall.webp?v=202612081627'); }
-}
+.anniv { background: #fcfaf5 url('assets/hearts-pattern.webp?v=202612081635') repeat center top / 736px auto; overflow-y: auto; }
 .anniv-card {
   position: relative;
   width: min(460px, 100%);
