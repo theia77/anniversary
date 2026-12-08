@@ -30,3 +30,7 @@ The GIF on the start screen and next to the player loads from Pinterest (https:/
 ## Preview the pop-up any day
 
 Open the site with `?anniversary` at the end of the address, e.g. `index.html?anniversary`.
+
+## After changing styles.css or script.js
+
+`index.html` loads them as `styles.css?v=…` and `script.js?v=…`. Change that number whenever you edit them, so browsers fetch the new version instead of a saved copy.
