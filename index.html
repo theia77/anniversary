@@ -55,8 +55,10 @@
   <!-- Optional: a local blue.mp3 plays the full song for everyone; otherwise the Spotify player below is used -->
   <audio id="blueMp3" src="blue.mp3" preload="auto" loop></audio>
 
-  <!-- Main card -->
-  <main class="container">
+  <main class="page">
+
+    <!-- Countdown card -->
+    <section class="container">
     <img class="corner corner-cat" src="assets/cat-bouquet.png" alt="">
     <h1>Our Love Story</h1>
     <p class="since">Together since <b>9 December 2024</b> · <span id="yearsTogether"></span></p>
@@ -79,13 +81,41 @@
 
     <p id="message" class="message">Forever with you ❤️</p>
 
-    <div class="player">
-      <img class="player-gif" src="https://i.pinimg.com/originals/1f/a2/2b/1fa22befc10e3cbacd58c5b407a97997.gif" alt="" onerror="this.remove()">
-      <div id="spotify"></div>
-    </div>
 
-    <button id="musicToggle" class="music-toggle" type="button" aria-label="Pause music" hidden>🎵</button>
+      <button id="musicToggle" class="music-toggle" type="button" aria-label="Pause music" hidden>🎵</button>
+      <a class="scroll-hint" href="#us">scroll down for more 💌<span aria-hidden="true">↓</span></a>
+    </section>
+
+    <!-- Our photo in the polaroid frame -->
+    <section id="us" class="section reveal">
+      <h2>Us 📸</h2>
+      <img class="polaroid" src="assets/polaroid-us.png" alt="Sumo and Archi's selfie in a cute polaroid frame">
+      <p class="caption">my favourite person, my favourite picture</p>
+    </section>
+
+    <!-- Gift box -->
+    <section id="gifts" class="section gift-section reveal">
+      <h2>A little something for you 🎀</h2>
+      <button id="giftBtn" class="gift-btn" type="button">
+        <img src="assets/gift-bear.png" alt="">
+        <span id="giftBtnText">Click here for a gift 🎁</span>
+      </button>
+      <div id="giftCard" class="gift-card" hidden aria-live="polite">
+        <img id="giftImg" src="" alt="">
+        <p id="giftCount" class="gift-count"></p>
+        <h3 id="giftTitle"></h3>
+        <p id="giftText"></p>
+      </div>
+    </section>
+
   </main>
+
+  <!-- Music player, pinned to the bottom of the screen -->
+  <div id="miniPlayer" class="mini-player">
+    <img class="player-gif" src="https://i.pinimg.com/originals/1f/a2/2b/1fa22befc10e3cbacd58c5b407a97997.gif" alt="" onerror="this.remove()">
+    <div class="player-embed"><div id="spotify"></div></div>
+    <p id="playNudge" class="play-nudge" hidden>Tap ▶ to play Blue 🎵</p>
+  </div>
 
   <script src="script.js"></script>
   <script src="https://open.spotify.com/embed/iframe-api/v1" async onerror="spotifyFallback()"></script>
