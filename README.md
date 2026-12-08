@@ -17,7 +17,7 @@ Every day the site opens on a start screen. **Start** plays *Blue* by yung kai, 
 
 ## GIF
 
-Save your GIF as `assets/cute.gif`. It shows on the start screen and next to the player. Until it's there, the cat sticker shows on the start screen.
+The GIF on the start screen and next to the player loads from Pinterest (https://i.pinimg.com/originals/1f/a2/2b/1fa22befc10e3cbacd58c5b407a97997.gif). If it ever stops loading, the start screen falls back to the cat sticker.
 
 ## Preview the pop-up any day
 
