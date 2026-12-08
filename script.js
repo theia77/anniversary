@@ -142,25 +142,33 @@ function closeOverlay(el) {
 }
 
 // ---------- Opening screen ----------
-// Every day: a start screen, Start plays Blue, then the main page.
-// On 9 December the start screen is the anniversary pop-up instead.
+// Every day: landing page -> Start (plays Blue) -> main page.
+// On 9 December: "Open your surprise" pop-up -> landing page -> main page.
 const welcome = $('welcome');
 const anniv = $('anniv');
+let musicStarted = false;
+
+function startMusicOnce() {
+  if (musicStarted) return;
+  musicStarted = true;
+  startMusic();
+}
+
+$('startBtn').addEventListener('click', () => {
+  startMusicOnce();
+  closeOverlay(welcome);
+});
 
 if (isAnniversaryToday()) {
-  welcome.hidden = true;
+  // The pop-up sits on top of the landing page; opening it reveals the landing page.
   anniv.hidden = false;
   $('annivYears').textContent = ordinal(yearsTogether() || 1);
+  $('startBtn').textContent = 'Continue ▶';
   heartBurst(40);
   $('annivBtn').addEventListener('click', () => {
-    startMusic();
+    startMusicOnce();
     heartBurst(30);
     closeOverlay(anniv);
-  });
-} else {
-  $('startBtn').addEventListener('click', () => {
-    startMusic();
-    closeOverlay(welcome);
   });
 }
 
