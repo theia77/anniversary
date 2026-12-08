@@ -20,11 +20,20 @@
 
   <!-- Start screen (every day except 9 December) -->
   <div id="welcome" class="overlay welcome">
-    <!-- GIF loads from Pinterest; the cat sticker shows if it can't -->
-    <img class="welcome-gif" src="https://i.pinimg.com/originals/1f/a2/2b/1fa22befc10e3cbacd58c5b407a97997.gif" alt="" onerror="this.onerror=null;this.src='assets/cat-bouquet.png'">
-    <h1>Sumo &amp; Archi ❤️</h1>
-    <p>🎵 Blue · yung kai</p>
-    <button id="startBtn" class="btn">Start ▶</button>
+    <img class="welcome-deco deco-kitten" src="assets/kitten-bouquet.png" alt="">
+    <img class="welcome-deco deco-hug" src="assets/cats-hug.png" alt="">
+
+    <div class="welcome-inner">
+      <img class="welcome-letters" src="assets/happy-anniversary.png" alt="Happy Anniversary">
+      <div class="welcome-camera">
+        <img class="camera-photo" src="assets/camera-photo.png" alt="Sumo and Archi's selfie, framed inside a camera">
+        <!-- GIF loads from Pinterest; hidden if it can't -->
+        <img class="welcome-gif" src="https://i.pinimg.com/originals/1f/a2/2b/1fa22befc10e3cbacd58c5b407a97997.gif" alt="" onerror="this.remove()">
+      </div>
+      <h1>Sumo &amp; Archi ❤️</h1>
+      <p>🎵 Blue · yung kai</p>
+      <button id="startBtn" class="btn">Start ▶</button>
+    </div>
   </div>
 
   <!-- Anniversary pop-up (only on 9 December) -->
